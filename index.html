@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conference Schedule Web</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">CS</span>
+          <div class="brand-text">
+            <span class="brand-title">Conference Schedule</span>
+            <span class="brand-subtitle">Academic events manager</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-link active" data-view="conferences">
+            <span class="nav-icon">📅</span>
+            <span>Conferences</span>
+          </button>
+          <button class="nav-link" data-view="dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-link" data-view="profile">
+            <span class="nav-icon">👤</span>
+            <span>Profile</span>
+          </button>
+          <button class="nav-link" data-view="feedback">
+            <span class="nav-icon">💬</span>
+            <span>Feedback</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer auth-area">
+          <div class="auth-user-summary" id="authUserSummary"></div>
+          <button class="btn btn-ghost" id="authToggleBtn">Login / Register</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <div>
+            <h1 id="viewTitle">Conferences</h1>
+            <p id="viewSubtitle">Browse academic conferences and view details.</p>
+          </div>
+          <div class="header-actions">
+            <input
+              type="search"
+              id="searchInput"
+              class="input"
+              placeholder="Search conferences, topics, speakers..."
+              aria-label="Search conferences"
+            />
+          </div>
+        </header>
+
+        <section class="view active" id="view-conferences" aria-label="Conference listings">
+          <div class="cards-grid" id="conferenceList"></div>
+        </section>
+
+        <section class="view" id="view-dashboard" aria-label="User dashboard">
+          <div class="panel-grid">
+            <section class="panel">
+              <header class="panel-header">
+                <h2>My Conferences</h2>
+                <p>Conferences you have registered interest in.</p>
+              </header>
+              <div id="myConferences"></div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-header">
+                <h2>My Feedback & Ratings</h2>
+                <p>Recent feedback submitted across conferences.</p>
+              </header>
+              <div id="myFeedback"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-profile" aria-label="Profile management">
+          <div class="panel">
+            <header class="panel-header">
+              <h2>Profile</h2>
+              <p>Update your basic details.</p>
+            </header>
+            <form id="profileForm" class="form">
+              <div class="form-row">
+                <label for="profileName">Full name</label>
+                <input type="text" id="profileName" class="input" required />
+              </div>
+              <div class="form-row">
+                <label for="profileAffiliation">Affiliation</label>
+                <input type="text" id="profileAffiliation" class="input" />
+              </div>
+              <div class="form-row">
+                <label for="profileRole">Role</label>
+                <select id="profileRole" class="input">
+                  <option value="">Select role</option>
+                  <option>Student</option>
+                  <option>Faculty</option>
+                  <option>Researcher</option>
+                  <option>Industry</option>
+                </select>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save profile</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-feedback" aria-label="Feedback submission">
+          <div class="panel">
+            <header class="panel-header">
+              <h2>Submit Feedback</h2>
+              <p>Share your thoughts about any conference you attended.</p>
+            </header>
+            <form id="feedbackForm" class="form">
+              <div class="form-row">
+                <label for="feedbackConference">Conference</label>
+                <select id="feedbackConference" class="input" required></select>
+              </div>
+              <div class="form-row">
+                <label for="feedbackRating">Rating</label>
+                <div class="rating-input" id="feedbackRating"></div>
+              </div>
+              <div class="form-row">
+                <label for="feedbackComments">Comments</label>
+                <textarea
+                  id="feedbackComments"
+                  class="input"
+                  rows="4"
+                  placeholder="What worked well? What could be improved?"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit feedback</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal">
+        <header class="modal-header">
+          <h2 id="authModalTitle">Login</h2>
+          <button class="icon-button" id="authModalClose" aria-label="Close authentication modal">
+            ✕
+          </button>
+        </header>
+        <div class="modal-tabs">
+          <button class="tab active" data-auth-tab="login">Login</button>
+          <button class="tab" data-auth-tab="register">Register</button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm" class="form auth-form active">
+            <div class="form-row">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" class="input" required />
+            </div>
+            <div class="form-row">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" class="input" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+          </form>
+
+          <form id="registerForm" class="form auth-form">
+            <div class="form-row">
+              <label for="registerName">Full name</label>
+              <input type="text" id="registerName" class="input" required />
+            </div>
+            <div class="form-row">
+              <label for="registerEmail">Email</label>
+              <input type="email" id="registerEmail" class="input" required />
+            </div>
+            <div class="form-row">
+              <label for="registerPassword">Password</label>
+              <input type="password" id="registerPassword" class="input" minlength="6" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Create account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <template id="conferenceCardTemplate">
+      <article class="card conference-card">
+        <header class="card-header">
+          <h2 class="card-title"></h2>
+          <span class="badge"></span>
+        </header>
+        <div class="card-meta">
+          <span class="meta-item meta-date"></span>
+          <span class="meta-item meta-location"></span>
+        </div>
+        <p class="card-summary"></p>
+        <div class="card-footer">
+          <div class="rating-display"></div>
+          <button class="btn btn-ghost-sm register-btn">Register interest</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="ratingStarTemplate">
+      <button class="star" type="button" aria-label="Rate 1 out of 5">★</button>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
